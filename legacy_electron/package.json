@@ -1,0 +1,14 @@
+{
+  "name": "chibi-app",
+  "version": "1.0.0",
+  "description": "Desktop chibi companion",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "you",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^41.2.0"
+  }
+}

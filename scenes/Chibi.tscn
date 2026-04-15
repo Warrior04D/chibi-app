@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d1x8hj7rab8a1"]
+
+[ext_resource type="Script" uid="uid://b4pcy4cawtrun" path="res://scripts/Chibi.gd" id="1_chibi"]
+[ext_resource type="Texture2D" uid="uid://1qufqnqqapsd" path="res://chibi/assets/idle/Idel5.jpg" id="2_iawrg"]
+
+[node name="Chibi" type="Node2D" unique_id=2089683611]
+script = ExtResource("1_chibi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2126020185]
+position = Vector2(250, 298.5)
+scale = Vector2(0.778125, 0.9359375)
+texture = ExtResource("2_iawrg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=391316004]
+physics_interpolation_mode = 1
+
+[node name="UpdateTimer" type="Timer" parent="." unique_id=908628647]
+
+[node name="SpeechBubble" type="PanelContainer" parent="." unique_id=337398373]
+visible = false
+offset_left = -50.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = -60.0
+
+[node name="MarginContainer" type="MarginContainer" parent="SpeechBubble" unique_id=770362877]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Label" type="RichTextLabel" parent="SpeechBubble/MarginContainer" unique_id=1302879921]
+layout_mode = 2
+text = "..."
+fit_content = true
+autowrap_mode = 0

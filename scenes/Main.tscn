@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c6s0r1kx1r2e1"]
+
+[ext_resource type="PackedScene" uid="uid://d1x8hj7rab8a1" path="res://scenes/Chibi.tscn" id="1_chibi"]
+[ext_resource type="PackedScene" uid="uid://6j6o1eurxifm" path="res://scenes/ChatUI.tscn" id="2_chatui"]
+
+[node name="Main" type="Node2D" unique_id=279850095]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1348150122]
+
+[node name="Chibi" parent="CanvasLayer" unique_id=2052983919 instance=ExtResource("1_chibi")]
+position = Vector2(0, 1)
+
+[node name="ChatUI" parent="CanvasLayer" unique_id=221559692 instance=ExtResource("2_chatui")]
+offset_left = -20.0
+offset_top = 1.0
+offset_right = 400.0
+offset_bottom = 181.0
