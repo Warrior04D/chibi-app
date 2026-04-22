@@ -1,0 +1,80 @@
+[gd_resource type="SpriteFrames" load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://chibi/assets/idle/Idel1.png" id="1_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/idle/Idel2.png" id="2_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/idle/Idel3.png" id="3_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/idle/Idel4.png" id="4_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/idle/Idel5.png" id="5_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/idle/Idel6.png" id="6_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/walk/Walk1.png" id="7_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/walk/Walk2.png" id="8_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/walk/Walk3.png" id="9_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/walk/Walk4.png" id="10_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/walk/Walk5.png" id="11_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/walk/Walk6.png" id="12_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/walk/Walk7.png" id="13_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/walk/Walk8.png" id="14_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/sit/Sit1.png" id="15_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/sit/Sit2.png" id="16_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/sit/Sit3.png" id="17_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/sit/Sit4.png" id="18_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/sleep/Sleep1.png" id="19_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/sleep/Sleep2.png" id="20_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/sleep/Sleep3.png" id="21_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/sleep/Sleep4.png" id="22_frame"]
+[ext_resource type="Texture2D" path="res://chibi/assets/sleep/Sleep5.png" id="23_frame"]
+
+[resource]
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("1_frame")},
+{"duration": 1.0, "texture": ExtResource("2_frame")},
+{"duration": 1.0, "texture": ExtResource("3_frame")},
+{"duration": 1.0, "texture": ExtResource("4_frame")},
+{"duration": 1.0, "texture": ExtResource("5_frame")},
+{"duration": 1.0, "texture": ExtResource("6_frame")},
+],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("7_frame")},
+{"duration": 1.0, "texture": ExtResource("8_frame")},
+{"duration": 1.0, "texture": ExtResource("9_frame")},
+{"duration": 1.0, "texture": ExtResource("10_frame")},
+{"duration": 1.0, "texture": ExtResource("11_frame")},
+{"duration": 1.0, "texture": ExtResource("12_frame")},
+{"duration": 1.0, "texture": ExtResource("13_frame")},
+{"duration": 1.0, "texture": ExtResource("14_frame")},
+],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("15_frame")},
+{"duration": 1.0, "texture": ExtResource("16_frame")},
+{"duration": 1.0, "texture": ExtResource("17_frame")},
+{"duration": 1.0, "texture": ExtResource("18_frame")},
+],
+"loop": true,
+"name": &"sit",
+"speed": 3.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("19_frame")},
+{"duration": 1.0, "texture": ExtResource("20_frame")},
+{"duration": 1.0, "texture": ExtResource("21_frame")},
+{"duration": 1.0, "texture": ExtResource("22_frame")},
+{"duration": 1.0, "texture": ExtResource("23_frame")},
+],
+"loop": true,
+"name": &"sleep",
+"speed": 2.0
+},
+]

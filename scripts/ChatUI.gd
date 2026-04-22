@@ -1,45 +1,60 @@
 extends Control
+# Chat panel. Hidden by default; toggled by double-clicking the chibi.
 
-@onready var chat_messages = $PanelContainer/VBoxContainer/ScrollContainer/Messages
-@onready var chat_input = $PanelContainer/VBoxContainer/LineEdit
-@onready var panel_container = $PanelContainer
+@onready var panel_container: PanelContainer = $PanelContainer
+@onready var chat_messages: VBoxContainer = $PanelContainer/VBoxContainer/ScrollContainer/Messages
+@onready var chat_input: LineEdit = $PanelContainer/VBoxContainer/LineEdit
+@onready var scroll_container: ScrollContainer = $PanelContainer/VBoxContainer/ScrollContainer
 
-func _ready():
+func _ready() -> void:
 	chat_input.text_submitted.connect(_on_text_submitted)
-	
-	# Add spacing and styling dynamically if needed
-	panel_container.hide() # Hidden by default, can be toggled by clicking Chibi
-	
-	# Connect to chibi click (Placeholder, would need signal from Chibi sprite area)
-	# Eventbus.chibi_clicked.connect(toggle_chat)
+	panel_container.hide()
 
-func toggle_chat():
-	panel_container.visible = !panel_container.visible
+	EventBus.open_chat_requested.connect(_on_open_chat)
+	EventBus.close_chat_requested.connect(_on_close_chat)
+	EventBus.chibi_double_clicked.connect(toggle_chat)
+
+func _on_open_chat() -> void:
+	if not panel_container.visible:
+		toggle_chat()
+
+func _on_close_chat() -> void:
+	if panel_container.visible:
+		toggle_chat()
+
+func toggle_chat() -> void:
+	panel_container.visible = not panel_container.visible
 	if panel_container.visible:
 		chat_input.grab_focus()
+		StateManager.mood = "chatting"
+	else:
+		# Returning control to the behaviour loop
+		if StateManager.mood in ["chatting", "thinking"]:
+			StateManager.mood = "calm"
 
-func _on_text_submitted(text: String):
+func _on_text_submitted(text: String) -> void:
 	if text.strip_edges() == "":
 		return
-		
-	chat_input.text = ""
-	add_message("User", text, Color(0, 0.5, 1.0)) # Blue
-	
-	# Simulate Chibi typing / calling the AI service
-	var response = await ChatService.send_message(text)
-	add_message("Chibi", response, Color(0.2, 0.8, 0.2)) # Green
 
-func add_message(sender: String, text: String, color: Color):
-	var label = RichTextLabel.new()
+	chat_input.text = ""
+	add_message("You", text, Color(0.25, 0.6, 1.0))
+
+	StateManager.mood = "thinking"
+	var response: String = await ChatService.send_message(text)
+	add_message("Chibi", response, Color(0.25, 0.85, 0.45))
+	StateManager.mood = "chatting"
+
+func add_message(sender: String, text: String, color: Color) -> void:
+	var label := RichTextLabel.new()
 	label.bbcode_enabled = true
 	label.text = "[color=#%s]%s:[/color] %s" % [color.to_html(false), sender, text]
 	label.fit_content = true
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	
+
 	chat_messages.add_child(label)
-	
-	# Scroll to bottom after calling layout
+
+	# Scroll to bottom once layout settles
 	await get_tree().process_frame
-	var scroll = $PanelContainer/VBoxContainer/ScrollContainer
-	var max_scroll = scroll.get_v_scroll_bar().max_value
-	scroll.scroll_vertical = max_scroll
+	await get_tree().process_frame
+	var scroll_bar := scroll_container.get_v_scroll_bar()
+	scroll_container.scroll_vertical = int(scroll_bar.max_value)
