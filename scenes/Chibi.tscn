@@ -1,37 +1,52 @@
-[gd_scene format=3 uid="uid://d1x8hj7rab8a1"]
+[gd_scene load_steps=4 format=3 uid="uid://d1x8hj7rab8a1"]
 
-[ext_resource type="Script" uid="uid://b4pcy4cawtrun" path="res://scripts/Chibi.gd" id="1_chibi"]
-[ext_resource type="Texture2D" uid="uid://1qufqnqqapsd" path="res://chibi/assets/idle/Idel5.jpg" id="2_iawrg"]
+[ext_resource type="Script" path="res://scripts/Chibi.gd" id="1_chibi"]
+[ext_resource type="SpriteFrames" path="res://chibi/ChibiFrames.tres" id="2_frames"]
 
-[node name="Chibi" type="Node2D" unique_id=2089683611]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(180, 220)
+
+[node name="Chibi" type="Node2D"]
 script = ExtResource("1_chibi")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2126020185]
-position = Vector2(250, 298.5)
-scale = Vector2(0.778125, 0.9359375)
-texture = ExtResource("2_iawrg")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+centered = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=391316004]
-physics_interpolation_mode = 1
+[node name="ClickArea" type="Area2D" parent="."]
+input_pickable = true
 
-[node name="UpdateTimer" type="Timer" parent="." unique_id=908628647]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_hitbox")
 
-[node name="SpeechBubble" type="PanelContainer" parent="." unique_id=337398373]
+[node name="UpdateTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="SpeechBubble" type="PanelContainer" parent="."]
 visible = false
-offset_left = -50.0
-offset_top = -100.0
-offset_right = 150.0
-offset_bottom = -60.0
+offset_left = -120.0
+offset_top = -200.0
+offset_right = 120.0
+offset_bottom = -140.0
+mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="SpeechBubble" unique_id=770362877]
+[node name="MarginContainer" type="MarginContainer" parent="SpeechBubble"]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
 
-[node name="Label" type="RichTextLabel" parent="SpeechBubble/MarginContainer" unique_id=1302879921]
+[node name="Label" type="RichTextLabel" parent="SpeechBubble/MarginContainer"]
 layout_mode = 2
+custom_minimum_size = Vector2(200, 0)
+bbcode_enabled = true
 text = "..."
 fit_content = true
-autowrap_mode = 0
+autowrap_mode = 2

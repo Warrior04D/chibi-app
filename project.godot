@@ -20,9 +20,11 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 
 [autoload]
 
+EventBus="*res://singletons/EventBus.gd"
 StateManager="*res://singletons/StateManager.gd"
 TriggerEngine="*res://singletons/TriggerEngine.gd"
 MoodEngine="*res://singletons/MoodEngine.gd"
+ActionMapper="*res://singletons/ActionMapper.gd"
 ChatService="*res://singletons/ChatService.gd"
 DialoguePool="*res://singletons/DialoguePool.gd"
 
